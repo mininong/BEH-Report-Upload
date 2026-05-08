@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEH Backlink Audit Report — พฤษภาคม 2569</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0057A8;--navy2:#003d7a;--navy3:#001f4d;
+  --sky:#4A9ED4;--teal:#A8C4CC;--gold:#C9A84C;--gold2:#f0c040;
+  --charcoal:#2C3E50;--success:#1e9e5e;--danger:#c0392b;--warn:#d97706;
+  --bg:#0d1b2e;--border:rgba(255,255,255,0.08);--light:#EEF4FA;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:white;font-size:14px;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 70% 50% at 15% 0%,rgba(0,87,168,0.25) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 40% at 85% 100%,rgba(30,158,94,0.1) 0%,transparent 60%),
+  linear-gradient(180deg,#0d1b2e 0%,#091422 100%);z-index:0;pointer-events:none;}
+.page{position:relative;z-index:1;width:1100px;margin:0 auto;padding:0 0 28px;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#001a3d,#003580,#0057A8);padding:20px 30px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 0 0;}
+.h-tag{font-family:'Prompt',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:4px;}
+.h-title{font-family:'Prompt',sans-serif;font-size:22px;font-weight:900;color:white;line-height:1.2;}
+.h-title span{color:var(--gold2);}
+.h-sub{font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px;}
+.h-right{text-align:right;}
+.h-date{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:6px;}
+.pill{font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-block;}
+.p-sem{background:rgba(230,81,0,0.2);color:#ffab76;border:1px solid rgba(230,81,0,0.35);}
+.gold-line{height:4px;background:linear-gradient(90deg,var(--gold),var(--sky),transparent);}
+
+/* BODY */
+.body{padding:20px 30px;}
+
+/* HERO STATUS */
+.hero{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:20px;}
+.hc{border-radius:12px;padding:20px;position:relative;overflow:hidden;border:1px solid var(--border);}
+.hc-1{background:linear-gradient(135deg,rgba(30,158,94,0.3),rgba(0,87,168,0.3));}
+.hc-2{background:rgba(255,255,255,0.04);}
+.hc-3{background:rgba(255,255,255,0.04);}
+.hc-4{background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(0,87,168,0.25));}
+.hc-eye{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:0.55;margin-bottom:6px;}
+.hc-num{font-family:'Prompt',sans-serif;font-size:52px;font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:4px;}
+.hc-num.green{color:#4ade80;}
+.hc-num.white{color:white;}
+.hc-num.gold{color:var(--gold2);}
+.hc-num.teal{color:var(--teal);}
+.hc-lbl{font-family:'Prompt',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:3px;}
+.hc-sub{font-size:11.5px;color:rgba(255,255,255,0.6);line-height:1.5;}
+.hc-src{font-size:9px;color:rgba(255,255,255,0.3);margin-top:8px;font-style:italic;}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+
+/* CARD */
+.card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+.card-title{font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+.src-dot{font-size:8px;font-weight:700;padding:2px 7px;border-radius:10px;}
+.sd-sem{background:rgba(230,81,0,0.2);color:#ffab76;}
+
+/* STATUS BOX */
+.status-big{display:flex;align-items:center;gap:14px;padding:16px;background:rgba(30,158,94,0.12);border:1px solid rgba(30,158,94,0.25);border-radius:10px;margin-bottom:12px;}
+.status-icon{font-size:36px;}
+.status-label{font-family:'Prompt',sans-serif;font-size:16px;font-weight:800;color:#4ade80;margin-bottom:3px;}
+.status-sub{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;}
+
+/* METRIC ROW */
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.metric-row:last-child{border-bottom:none;}
+.mr-label{font-size:13px;color:rgba(255,255,255,0.65);}
+.mr-val{font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:white;}
+.mr-sub{font-size:10px;color:rgba(255,255,255,0.35);margin-top:1px;text-align:right;}
+.tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;}
+.tag-green{background:rgba(30,158,94,0.2);color:#4ade80;}
+.tag-warn{background:rgba(217,119,6,0.2);color:#fbbf24;}
+.tag-red{background:rgba(192,57,43,0.2);color:#f87171;}
+.tag-blue{background:rgba(74,158,212,0.2);color:#90caf9;}
+
+/* ANCHOR BARS */
+.anc-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.anc-lbl{width:90px;font-size:12px;color:rgba(255,255,255,0.65);}
+.anc-wrap{flex:1;background:rgba(255,255,255,0.06);border-radius:3px;height:16px;overflow:hidden;}
+.anc-bar{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:6px;}
+.anc-pct{font-size:10px;font-weight:700;color:white;}
+.anc-count{width:36px;font-size:11px;color:rgba(255,255,255,0.45);text-align:right;}
+
+/* DOMAIN TABLE */
+.dom-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.dom-row:last-child{border-bottom:none;}
+.dom-rank{width:24px;height:24px;background:rgba(0,87,168,0.4);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Prompt',sans-serif;font-size:11px;font-weight:800;color:var(--gold2);flex-shrink:0;}
+.dom-name{flex:1;font-size:12px;color:rgba(255,255,255,0.85);}
+.dom-cat{font-size:10px;color:rgba(255,255,255,0.35);margin-top:1px;}
+.dom-bl{font-family:'Prompt',sans-serif;font-size:14px;font-weight:800;color:white;width:36px;text-align:right;}
+.dom-as{font-size:11px;color:rgba(255,255,255,0.4);width:28px;text-align:right;}
+.dom-ts{font-size:11px;font-weight:700;width:28px;text-align:right;}
+
+/* TARGET PAGES */
+.target-row{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);}
+.target-row:last-child{border-bottom:none;}
+.target-404{font-size:9px;font-weight:800;background:rgba(192,57,43,0.25);color:#f87171;padding:2px 5px;border-radius:4px;flex-shrink:0;margin-top:2px;}
+.target-url{flex:1;font-size:10.5px;color:rgba(255,255,255,0.7);line-height:1.4;word-break:break-all;}
+
+/* DISAVOW PROGRESS */
+.dis-wrap{display:flex;flex-direction:column;gap:10px;}
+.dis-bar-wrap{background:rgba(255,255,255,0.06);border-radius:8px;height:28px;overflow:hidden;position:relative;}
+.dis-bar-fill{height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:8px;display:flex;align-items:center;padding-left:12px;}
+.dis-bar-text{font-family:'Prompt',sans-serif;font-size:12px;font-weight:700;color:white;}
+.dis-bar-total{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:rgba(255,255,255,0.5);}
+
+/* DONE/NEXT */
+.done-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;}
+.done-icon{width:20px;height:20px;background:rgba(30,158,94,0.2);border:1px solid rgba(30,158,94,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#4ade80;flex-shrink:0;margin-top:1px;}
+.done-text{font-size:12px;color:rgba(255,255,255,0.75);line-height:1.55;}
+.done-text strong{color:white;}
+
+.next-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;}
+.next-num{width:22px;height:22px;background:rgba(0,87,168,0.5);border:1px solid rgba(74,158,212,0.3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Prompt',sans-serif;font-size:11px;font-weight:800;color:var(--gold2);flex-shrink:0;margin-top:1px;}
+.next-text{font-size:12px;color:rgba(255,255,255,0.75);line-height:1.55;}
+.next-text strong{color:white;}
+.next-text .sub{font-size:10.5px;color:rgba(255,255,255,0.38);display:block;margin-top:1px;}
+
+/* STRATEGY */
+.strategy{background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(0,87,168,0.2));border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:16px;}
+.strat-title{font-family:'Prompt',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.strat-text{font-size:12px;color:rgba(255,255,255,0.8);line-height:1.75;font-style:italic;}
+
+/* ALERT BOX */
+.alert{border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.alert-warn{background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.3);}
+.alert-info{background:rgba(13,71,161,0.2);border:1px solid rgba(74,158,212,0.25);}
+.alert-title{font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;margin-bottom:5px;}
+.alert-warn .alert-title{color:#fbbf24;}
+.alert-info .alert-title{color:#90caf9;}
+.alert-text{font-size:11.5px;color:rgba(255,255,255,0.7);line-height:1.6;}
+
+/* FOOTER */
+.footer{display:flex;justify-content:space-between;align-items:center;padding:12px 30px 0;border-top:1px solid var(--border);margin:0 30px;}
+.f-brand{font-family:'Prompt',sans-serif;font-size:12px;font-weight:700;color:var(--gold);}
+.f-txt{font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;}
+.f-right{font-size:9px;color:rgba(255,255,255,0.28);text-align:right;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.hc{animation:fadeUp 0.4s ease both;}
+.hc:nth-child(1){animation-delay:0.05s;}
+.hc:nth-child(2){animation-delay:0.1s;}
+.hc:nth-child(3){animation-delay:0.15s;}
+.hc:nth-child(4){animation-delay:0.2s;}
+.card{animation:fadeUp 0.4s ease both;animation-delay:0.25s;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="h-tag">🏥 Bangkok Eye Hospital · รายงานการจัดการ Backlinks</div>
+    <div class="h-title">Backlink Audit <span>Summary Report</span></div>
+    <div class="h-sub">สรุปสุขภาพ Backlink Profile & ความคืบหน้าการ Disavow Toxic Links</div>
+  </div>
+  <div class="h-right">
+    <div class="h-date">จัดทำ: 8 พฤษภาคม 2569 · ฝ่าย Digital Marketing</div>
+    <span class="pill p-sem">📊 SEMrush Backlink Audit · 8 พ.ค. 2569</span>
+  </div>
+</div>
+<div class="gold-line"></div>
+
+<div class="body">
+
+<!-- HERO STATUS — 3 วินาทีแรก -->
+<div class="hero">
+  <div class="hc hc-1">
+    <div class="hc-eye">🛡️ Overall Status</div>
+    <div class="hc-num green">LOW</div>
+    <div class="hc-lbl">Toxicity Score — ต่ำ</div>
+    <div class="hc-sub">Backlink profile ดูดีในภาพรวม — <strong style="color:#4ade80;">100% Non-toxic</strong> หลังทำ Disavow</div>
+    <div class="hc-src">📊 SEMrush Backlink Audit Overview</div>
+  </div>
+  <div class="hc hc-2">
+    <div class="hc-eye">🔗 Referring Domains</div>
+    <div class="hc-num white">86</div>
+    <div class="hc-lbl">Domains ที่ link มา</div>
+    <div class="hc-sub">75.6% Follow · New 7 · Broken 3,419 · Lost 43</div>
+    <div class="hc-src">📊 SEMrush Backlink Audit · Analyzed 3,676 backlinks</div>
+  </div>
+  <div class="hc hc-3">
+    <div class="hc-eye">✅ Disavowed แล้ว</div>
+    <div class="hc-num teal">1,232</div>
+    <div class="hc-lbl">Links ที่ Disavow แล้ว</div>
+    <div class="hc-sub">ยังไม่ Export · ยังไม่ Confirm · กำลังดำเนินการ</div>
+    <div class="hc-src">📊 Items to Disavow · SEMrush</div>
+  </div>
+  <div class="hc hc-4">
+    <div class="hc-eye">🏆 Authority Score</div>
+    <div class="hc-num gold">35</div>
+    <div class="hc-lbl">Domain Authority Score</div>
+    <div class="hc-sub">ระดับ Good — สูงกว่าคู่แข่งหลายราย · เสริมด้วย Backlink ที่สะอาด</div>
+    <div class="hc-src">📊 SEMrush Domain Authority</div>
+  </div>
+</div>
+
+<!-- ROW 1: Status + Top Domains -->
+<div class="grid2">
+
+  <!-- Left: Overall Health -->
+  <div class="card">
+    <div class="card-title">🛡️ สุขภาพ Backlink Profile <span class="src-dot sd-sem">SEMrush</span></div>
+
+    <div class="status-big">
+      <div class="status-icon">✅</div>
+      <div>
+        <div class="status-label">Backlink Profile ดูดี (LOW Toxicity)</div>
+        <div class="status-sub">ไม่พบ Toxic links โดยตรง · พบ 1 Potentially Toxic domain · 499 Non-toxic links · Disavowed แล้ว 1,232 links</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="mr-label">🔗 Analyzed Backlinks รวม</div>
+      <div style="text-align:right;"><div class="mr-val">3,676</div><div class="mr-sub">New 133 · Lost 265</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🌐 Referring Domains</div>
+      <div style="text-align:right;"><div class="mr-val">86</div><div class="mr-sub">75.6% Follow · 24.4% Nofollow</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🔴 Toxic Links</div>
+      <div style="text-align:right;"><div class="mr-val"><span class="tag tag-green">0</span></div><div class="mr-sub">ไม่พบ Toxic โดยตรง</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🟠 Potentially Toxic</div>
+      <div style="text-align:right;"><div class="mr-val"><span class="tag tag-warn">1</span></div><div class="mr-sub">domain · กำลังตรวจสอบ</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">✅ Non-toxic Links</div>
+      <div style="text-align:right;"><div class="mr-val">499</div><div class="mr-sub">Whitelisted 0</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🔗 Link Attributes</div>
+      <div style="text-align:right;"><div class="mr-val">62.1%</div><div class="mr-sub">Follow 310 · Nofollow 189</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">📄 Link Type</div>
+      <div style="text-align:right;"><div class="mr-val">91.6%</div><div class="mr-sub">Text 457 · Image 42</div></div>
+    </div>
+  </div>
+
+  <!-- Right: Top Referring Domains -->
+  <div class="card">
+    <div class="card-title">🌐 Top Referring Domains <span class="src-dot sd-sem">SEMrush</span></div>
+
+    <div class="dom-row">
+      <div class="dom-rank">1</div>
+      <div style="flex:1;"><div class="dom-name">www.arokago.com</div><div class="dom-cat">n/a</div></div>
+      <div class="dom-bl">127</div>
+      <div class="dom-as" style="color:rgba(255,255,255,0.5);">AS 19</div>
+      <div class="dom-ts" style="color:#f87171;">TS 31</div>
+    </div>
+    <div class="dom-row">
+      <div class="dom-rank">2</div>
+      <div style="flex:1;"><div class="dom-name">christinamcondreay.com</div><div class="dom-cat">n/a</div></div>
+      <div class="dom-bl">110</div>
+      <div class="dom-as">AS 5</div>
+      <div class="dom-ts" style="color:#f87171;">TS 21</div>
+    </div>
+    <div class="dom-row">
+      <div class="dom-rank">3</div>
+      <div style="flex:1;"><div class="dom-name">www.jobbkk.com</div><div class="dom-cat">Jobs & Education</div></div>
+      <div class="dom-bl">63</div>
+      <div class="dom-as">AS 46</div>
+      <div class="dom-ts" style="color:#fbbf24;">TS 14</div>
+    </div>
+    <div class="dom-row">
+      <div class="dom-rank">4</div>
+      <div style="flex:1;"><div class="dom-name">newjobber.jobbkk.com</div><div class="dom-cat">Jobs & Education</div></div>
+      <div class="dom-bl">42</div>
+      <div class="dom-as">AS 46</div>
+      <div class="dom-ts" style="color:#fbbf24;">TS 10</div>
+    </div>
+    <div class="dom-row">
+      <div class="dom-rank">5</div>
+      <div style="flex:1;"><div class="dom-name">deltale.ca</div><div class="dom-cat">Business & Industrial</div></div>
+      <div class="dom-bl">16</div>
+      <div class="dom-as">AS 15</div>
+      <div class="dom-ts" style="color:#f87171;">TS 20</div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Toxicity Score Guide</div>
+      <div style="display:flex;gap:10px;font-size:10.5px;">
+        <span><span style="color:#4ade80;">●</span> 0–44: Safe</span>
+        <span><span style="color:#fbbf24;">●</span> 45–59: Potentially Toxic</span>
+        <span><span style="color:#f87171;">●</span> 60+: Toxic</span>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:10px;background:rgba(217,119,6,0.1);border-radius:8px;border:1px solid rgba(217,119,6,0.2);">
+      <div style="font-size:10px;font-weight:700;color:#fbbf24;margin-bottom:4px;">⚠️ ต้องตรวจสอบเพิ่มเติม</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6;">arokago.com (TS 31) และ deltale.ca (TS 20) มี Toxicity Score สูงกว่าปกติ — ควรตรวจสอบว่าควร Disavow หรือไม่</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 2: Disavow Progress + Anchors + 404 -->
+<div class="grid3">
+
+  <!-- Disavow Progress -->
+  <div class="card">
+    <div class="card-title">🚫 ความคืบหน้า Disavow <span class="src-dot sd-sem">SEMrush</span></div>
+
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px;">Links ที่ Disavow แล้ว</div>
+      <div class="dis-bar-wrap">
+        <div class="dis-bar-fill" style="width:100%;">
+          <span class="dis-bar-text">1,232 links Disavowed</span>
+        </div>
+        <span class="dis-bar-total">จาก 1,232</span>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="mr-label">Not exported</div>
+      <div style="text-align:right;"><div class="mr-val"><span class="tag tag-warn">0</span></div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">Exported, not confirmed</div>
+      <div style="text-align:right;"><div class="mr-val"><span class="tag tag-warn">0</span></div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">✅ Disavowed แล้ว</div>
+      <div style="text-align:right;"><div class="mr-val" style="color:#4ade80;">1,232</div></div>
+    </div>
+
+    <div style="margin-top:12px;" class="alert alert-info">
+      <div class="alert-title">📋 ไฟล์ Disavow สถานะล่าสุด</div>
+      <div class="alert-text">ไฟล์ <strong style="color:white;">disavow-bangkokeyehospital-final.txt</strong> อัปเดตแล้ว · รวม <strong style="color:white;">580 domains</strong> · รวม BHS_LINKS + Slot/Spam networks ครบแล้ว · พร้อม Upload Google Search Console</div>
+    </div>
+
+    <div style="margin-top:10px;" class="alert alert-warn">
+      <div class="alert-title">⚠️ Backlink Removal Requests</div>
+      <div class="alert-text">To contact: 0 · Not-replied: 0 · Replied: 0 · Removed: 0<br>ยังไม่ได้ส่ง Removal Request ไปที่เจ้าของเว็บ — แนะนำทำ Disavow แทนได้เลย</div>
+    </div>
+  </div>
+
+  <!-- Anchor Text -->
+  <div class="card">
+    <div class="card-title">⚓ Backlinks by Anchor Type <span class="src-dot sd-sem">SEMrush</span></div>
+
+    <div class="anc-row">
+      <div class="anc-lbl">Other</div>
+      <div class="anc-wrap"><div class="anc-bar" style="width:56.1%;background:#4A9ED4;"><span class="anc-pct">56.1%</span></div></div>
+      <div class="anc-count">280</div>
+    </div>
+    <div class="anc-row">
+      <div class="anc-lbl">Naked</div>
+      <div class="anc-wrap"><div class="anc-bar" style="width:17.6%;background:#0057A8;"><span class="anc-pct">17.6%</span></div></div>
+      <div class="anc-count">88</div>
+    </div>
+    <div class="anc-row">
+      <div class="anc-lbl">Money</div>
+      <div class="anc-wrap"><div class="anc-bar" style="width:17%;background:#d97706;"><span class="anc-pct">17%</span></div></div>
+      <div class="anc-count">85</div>
+    </div>
+    <div class="anc-row">
+      <div class="anc-lbl">Branded</div>
+      <div class="anc-wrap"><div class="anc-bar" style="width:6.8%;background:#C9A84C;"><span class="anc-pct">6.8%</span></div></div>
+      <div class="anc-count">34</div>
+    </div>
+    <div class="anc-row">
+      <div class="anc-lbl">Compound</div>
+      <div class="anc-wrap"><div class="anc-bar" style="width:1.2%;background:#8E44AD;"><span class="anc-pct">1.2%</span></div></div>
+      <div class="anc-count">6</div>
+    </div>
+    <div class="anc-row">
+      <div class="anc-lbl">Organic</div>
+      <div class="anc-wrap"><div class="anc-bar" style="width:0.6%;background:#27ae60;"><span class="anc-pct">0.6%</span></div></div>
+      <div class="anc-count">3</div>
+    </div>
+
+    <div style="margin-top:12px;" class="alert alert-warn">
+      <div class="alert-title">⚠️ Money Anchor 17% (85 links)</div>
+      <div class="alert-text">Anchor text เชิงพาณิชย์สูงกว่าปกติ — Top anchors ได้แก่ "www.bangkokeyehospital.com" (12 domains, 16 links) และ "Bangkok Eye Hospital" (2 domains, 16 links)</div>
+    </div>
+  </div>
+
+  <!-- Target Pages 404 + Actions -->
+  <div class="card">
+    <div class="card-title">🔴 Target Pages ที่มีปัญหา 404 <span class="src-dot sd-sem">SEMrush</span></div>
+
+    <div style="font-size:10.5px;color:rgba(255,255,255,0.5);margin-bottom:10px;">หน้าปลายทางที่ backlinks ชี้มาแล้ว Return 404 — ควรทำ Redirect</div>
+
+    <div class="target-row">
+      <div class="target-404">404</div>
+      <div class="target-url">/health-corner/ศูนย์สุขภาพตา... <span style="color:rgba(255,255,255,0.35);">(Thai URL)</span></div>
+    </div>
+    <div class="target-row">
+      <div class="target-404">404</div>
+      <div class="target-url">/health-corner/โภชนาการ... beta-carotene</div>
+    </div>
+    <div class="target-row">
+      <div class="target-404">404</div>
+      <div class="target-url">/images/Nike/Nikerun/Niked1ff/index.asp</div>
+    </div>
+    <div class="target-row">
+      <div class="target-404">404</div>
+      <div class="target-url">/promotions/cheapparajumpers/index.asp</div>
+    </div>
+    <div class="target-row">
+      <div class="target-404">404</div>
+      <div class="target-url">/eng/lasik/index.htm</div>
+    </div>
+
+    <div style="margin-top:12px;" class="alert alert-warn">
+      <div class="alert-title">⚠️ 115 Target URLs มี Error</div>
+      <div class="alert-text">404 pages เสีย Link Equity ทั้งหมด — ต้องทำ 301 Redirect ไปที่หน้าที่เกี่ยวข้อง โดยเฉพาะ /eng/lasik/ และ /health-corner/ ซึ่งเป็น pages สำคัญ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 3: Referring Categories + Done/Next -->
+<div class="grid2">
+
+  <!-- Categories + Network alerts -->
+  <div class="card">
+    <div class="card-title">📂 Referring Domain Categories & Alerts <span class="src-dot sd-sem">SEMrush</span></div>
+
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Top Categories</div>
+      <div class="anc-row">
+        <div class="anc-lbl">Health</div>
+        <div class="anc-wrap"><div class="anc-bar" style="width:26.7%;background:#27ae60;"><span class="anc-pct">26.7%</span></div></div>
+        <div class="anc-count">23</div>
+      </div>
+      <div class="anc-row">
+        <div class="anc-lbl">Business</div>
+        <div class="anc-wrap"><div class="anc-bar" style="width:11.6%;background:#4A9ED4;"><span class="anc-pct">11.6%</span></div></div>
+        <div class="anc-count">10</div>
+      </div>
+      <div class="anc-row">
+        <div class="anc-lbl">Authority 61-80</div>
+        <div class="anc-wrap"><div class="anc-bar" style="width:4.7%;background:#C9A84C;"><span class="anc-pct">4.7%</span></div></div>
+        <div class="anc-count">4</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">🚨 Potential Link Networks ที่พบ</div>
+
+    <div class="metric-row">
+      <div class="mr-label">🔴 Toxic domain ใหม่</div>
+      <div style="text-align:right;"><div class="mr-val"><span class="tag tag-red">1</span></div><div class="mr-sub">Review toxic domains</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🟠 Potentially toxic domain</div>
+      <div style="text-align:right;"><div class="mr-val"><span class="tag tag-warn">1</span></div><div class="mr-sub">Monitor ต่อเนื่อง</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🔗 Same root subdomains</div>
+      <div style="text-align:right;"><div class="mr-val">21</div><div class="mr-sub">Review backlinks</div></div>
+    </div>
+    <div class="metric-row">
+      <div class="mr-label">🕸️ Link network (by URL path)</div>
+      <div style="text-align:right;"><div class="mr-val">6</div><div class="mr-sub">Potential PBN/Farm</div></div>
+    </div>
+
+    <div style="margin-top:12px;" class="alert alert-warn">
+      <div class="alert-title">🔍 BHS_LINKS Network — ยืนยันแล้ว</div>
+      <div class="alert-text">เครือข่าย Black Hat SEO "BHS_LINKS" ได้รับการยืนยันจากงานวิจัย Red Hot Cyber (Nov 2025) ว่าเป็น automated spam network — <strong style="color:white;">เพิ่มใน disavow file แล้ว</strong> รวม humanstories.in, read.org.in, thirty.co.in, prashikshan.in</div>
+    </div>
+  </div>
+
+  <!-- Done + Next + Strategy -->
+  <div style="display:flex;flex-direction:column;gap:12px;">
+
+    <div class="card">
+      <div class="card-title">✅ สิ่งที่ดำเนินการแล้ว</div>
+      <div class="done-item">
+        <div class="done-icon">✓</div>
+        <div class="done-text">ตรวจสอบ Backlink Audit Overview ครบถ้วน — ระบุ Toxicity Score <strong>LOW</strong></div>
+      </div>
+      <div class="done-item">
+        <div class="done-icon">✓</div>
+        <div class="done-text">ระบุ BHS_LINKS Network — ยืนยันด้วยหลักฐานจาก Red Hot Cyber Research</div>
+      </div>
+      <div class="done-item">
+        <div class="done-icon">✓</div>
+        <div class="done-text">สร้างไฟล์ <strong>disavow-bangkokeyehospital-final.txt</strong> รวม 580 domains พร้อม Upload</div>
+      </div>
+      <div class="done-item">
+        <div class="done-icon">✓</div>
+        <div class="done-text">เพิ่ม Slot/Gambling domains (slot777, slot gacor) และ BHS_LINKS network ครบแล้ว</div>
+      </div>
+      <div class="done-item">
+        <div class="done-icon">✓</div>
+        <div class="done-text">SEMrush บันทึก Disavow แล้ว <strong>1,232 links</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚀 ขั้นตอนต่อไป</div>
+      <div class="next-item">
+        <div class="next-num">1</div>
+        <div class="next-text"><strong>Upload disavow.txt ไปที่ Google Search Console</strong><span class="sub">search.google.com/search-console/disavow-links · เลือก bangkokeyehospital.com</span></div>
+      </div>
+      <div class="next-item">
+        <div class="next-num">2</div>
+        <div class="next-text"><strong>ทำ 301 Redirect สำหรับ 404 pages</strong><span class="sub">เน้น /eng/lasik/index.htm และ /health-corner/ ที่มี backlinks จริง</span></div>
+      </div>
+      <div class="next-item">
+        <div class="next-num">3</div>
+        <div class="next-text"><strong>ตรวจสอบ arokago.com (TS 31) และ deltale.ca (TS 20)</strong><span class="sub">เปิดเว็บดูตรงๆ ว่าเป็น spam หรือไม่ ก่อนตัดสินใจ Disavow</span></div>
+      </div>
+      <div class="next-item">
+        <div class="next-num">4</div>
+        <div class="next-text"><strong>Re-run Campaign ใน SEMrush</strong><span class="sub">หลัง Upload Disavow แล้ว 2–4 สัปดาห์ · ดู Toxicity Score ว่าลดลง</span></div>
+      </div>
+    </div>
+
+    <div class="strategy">
+      <div class="strat-title">💡 ความหมายต่อธุรกิจ</div>
+      <div class="strat-text">"Authority Score 35 (Good) ที่มีอยู่มาจาก Backlinks คุณภาพจริง ไม่ใช่ Spam — การ Disavow 1,232 links เป็นการ 'ปกป้อง' คะแนนนี้ไม่ให้ Google ลงโทษ ซึ่งส่งผลต่อ Organic Traffic และโอกาสให้ผู้ป่วยค้นหาพบโรงพยาบาลโดยตรง"</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /body -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <div class="f-brand">Bangkok Eye Hospital · Backlink Audit Report · 8 พฤษภาคม 2569</div>
+    <div class="f-txt">✅ ข้อมูลทั้งหมดจาก SEMrush Backlink Audit Overview (8 พ.ค. 2569) · ไม่มีการประมาณการ · BHS_LINKS verified by Red Hot Cyber Research Nov 2025</div>
+  </div>
+  <div class="f-right">
+    <div>จัดทำโดย: ฝ่าย Digital Marketing</div>
+    <div>Disavow file: 580 domains · พร้อม Upload GSC</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

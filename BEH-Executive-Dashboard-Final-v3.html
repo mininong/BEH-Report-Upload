@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEH Executive Dashboard — พฤษภาคม 2569</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0057A8;--sky:#4A9ED4;--teal:#A8C4CC;
+  --gold:#C9A84C;--gold2:#f0c040;
+  --g:#1e9e5e;--r:#c0392b;--w:#d97706;
+  --bg:#0b1624;--card:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:white;font-size:13px;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 900px 500px at 0% 0%,rgba(0,87,168,0.22) 0%,transparent 70%),
+  radial-gradient(ellipse 600px 400px at 100% 100%,rgba(30,158,94,0.08) 0%,transparent 70%),
+  linear-gradient(160deg,#0b1624 0%,#080f1a 100%);
+  z-index:0;pointer-events:none;}
+.wrap{position:relative;z-index:1;width:1280px;margin:0 auto;padding:0 0 24px;}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.hdr{
+  background:linear-gradient(135deg,#001530 0%,#002d6b 50%,#0057A8 100%);
+  padding:16px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:3px solid var(--gold);
+}
+.hdr-title{font-family:'Prompt',sans-serif;font-size:20px;font-weight:900;color:white;}
+.hdr-title em{color:var(--gold2);font-style:normal;}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;}
+.hdr-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:3px;}
+.hdr-right{text-align:right;}
+.hdr-date{font-size:10px;color:rgba(255,255,255,0.38);margin-bottom:6px;}
+.src-row{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;}
+.src{font-size:8px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.s1{background:rgba(46,125,50,0.25);color:#81c784;border:1px solid rgba(46,125,50,0.35);}
+.s2{background:rgba(230,81,0,0.2);color:#ffab76;border:1px solid rgba(230,81,0,0.3);}
+.s3{background:rgba(81,45,168,0.25);color:#ce93d8;border:1px solid rgba(81,45,168,0.35);}
+.s4{background:rgba(13,71,161,0.25);color:#90caf9;border:1px solid rgba(13,71,161,0.35);}
+.s5{background:rgba(183,28,28,0.2);color:#ef9a9a;border:1px solid rgba(183,28,28,0.3);}
+
+/* ═══════════════════════════════════════
+   3-SECOND HERO STRIP
+   วินาทีที่ 1: ตัวเลขใหญ่ 3 กล่อง
+═══════════════════════════════════════ */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  margin:18px 32px 16px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);
+}
+.hb{padding:24px 28px;position:relative;overflow:hidden;}
+.hb::after{content:attr(data-icon);position:absolute;right:16px;bottom:12px;
+  font-size:64px;opacity:0.07;line-height:1;}
+.hb-1{background:linear-gradient(140deg,rgba(0,87,168,0.75),rgba(0,45,107,0.85));border-right:1px solid var(--border);}
+.hb-2{background:linear-gradient(140deg,rgba(30,158,94,0.3),rgba(0,87,168,0.4));border-right:1px solid var(--border);}
+.hb-3{background:linear-gradient(140deg,rgba(192,57,43,0.25),rgba(0,87,168,0.3));}
+.hb-eye{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:0.5;margin-bottom:7px;}
+.hb-num{font-family:'Prompt',sans-serif;font-size:68px;font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:5px;}
+.hb-num.gold{color:var(--gold2);}
+.hb-num.green{color:#4ade80;}
+.hb-num.red{color:#fca5a5;}
+.hb-lbl{font-family:'Prompt',sans-serif;font-size:15px;font-weight:800;color:white;margin-bottom:4px;}
+.hb-sub{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.55;}
+.hb-src{font-size:9px;color:rgba(255,255,255,0.27);margin-top:9px;}
+
+/* ═══════════════════════════════════════
+   SECOND STRIP — สถานะ 4 มิติ
+   วินาทีที่ 2: อ่าน scorecard
+═══════════════════════════════════════ */
+.score-strip{
+  display:grid;grid-template-columns:repeat(8,1fr);
+  gap:10px;margin:0 32px 16px;
+}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:12px 10px;text-align:center;position:relative;}
+.sc-top{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-bottom:5px;}
+.sc-val{font-family:'Prompt',sans-serif;font-size:24px;font-weight:900;line-height:1;margin-bottom:3px;}
+.sc-chg{font-size:10px;font-weight:700;}
+.sc-lbl{font-size:9.5px;color:rgba(255,255,255,0.42);}
+.sc-src{position:absolute;top:5px;right:6px;font-size:7px;font-weight:700;padding:1px 4px;border-radius:4px;}
+.ss1{background:rgba(46,125,50,0.2);color:#81c784;}
+.ss2{background:rgba(230,81,0,0.15);color:#ffab76;}
+.ss3{background:rgba(81,45,168,0.2);color:#ce93d8;}
+.ss4{background:rgba(13,71,161,0.2);color:#90caf9;}
+.val-g{color:#4ade80;} .val-r{color:#f87171;} .val-w{color:#fbbf24;} .val-b{color:#93c5fd;} .val-gl{color:var(--gold2);}
+.chg-u{color:#4ade80;} .chg-d{color:#f87171;} .chg-f{color:#fbbf24;}
+
+/* ═══════════════════════════════════════
+   MAIN GRID — 3 คอลัมน์
+   วินาทีที่ 3: รายละเอียด + action
+═══════════════════════════════════════ */
+.main{display:grid;grid-template-columns:340px 1fr 290px;gap:14px;padding:0 32px;margin-bottom:14px;}
+
+/* CARD BASE */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+.ct{font-family:'Prompt',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;}
+
+/* LEFT COL */
+.left{display:flex;flex-direction:column;gap:12px;}
+
+/* HEALTH GAUGES */
+.gauge-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.gauge{background:rgba(255,255,255,0.04);border-radius:9px;padding:10px 12px;}
+.g-label{font-size:9.5px;color:rgba(255,255,255,0.4);margin-bottom:5px;font-weight:600;}
+.g-bar-wrap{background:rgba(255,255,255,0.07);border-radius:4px;height:18px;overflow:hidden;margin-bottom:4px;}
+.g-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:7px;}
+.g-pct{font-family:'Prompt',sans-serif;font-size:11px;font-weight:800;color:white;}
+.g-val{font-family:'Prompt',sans-serif;font-size:18px;font-weight:800;}
+.g-bench{font-size:9px;color:rgba(255,255,255,0.3);}
+
+/* WEEK COMPARE */
+.wow-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.wow-row:last-child{border-bottom:none;}
+.wow-lbl{font-size:12px;color:rgba(255,255,255,0.5);flex:1;}
+.wow-last{font-family:'Prompt',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,0.4);width:70px;text-align:right;}
+.wow-arr{font-size:10px;color:rgba(255,255,255,0.2);padding:0 6px;}
+.wow-now{font-family:'Prompt',sans-serif;font-size:14px;font-weight:800;color:white;width:70px;}
+.wow-chg{font-size:10px;font-weight:700;width:50px;text-align:right;}
+
+/* MID COL */
+.mid{display:flex;flex-direction:column;gap:12px;}
+
+/* SITE AUDIT ISSUES */
+.iss-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.iss-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-r{background:#f87171;box-shadow:0 0 6px #f87171;}
+.dot-o{background:#fbbf24;box-shadow:0 0 5px #fbbf24;}
+.dot-b{background:#93c5fd;}
+.iss-lbl{flex:1;font-size:12px;color:rgba(255,255,255,0.75);}
+.iss-bar-wrap{width:80px;background:rgba(255,255,255,0.06);border-radius:3px;height:5px;}
+.iss-bar{height:100%;border-radius:3px;}
+.iss-num{font-family:'Prompt',sans-serif;font-size:14px;font-weight:800;width:40px;text-align:right;}
+
+/* AI BLOCK */
+.ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.ai-c{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 8px;text-align:center;border:1px solid var(--border);}
+.ai-icon{font-size:18px;margin-bottom:4px;}
+.ai-val{font-family:'Prompt',sans-serif;font-size:18px;font-weight:800;color:#f87171;line-height:1;}
+.ai-lbl{font-size:9px;color:rgba(255,255,255,0.4);margin-top:2px;}
+
+/* KEYWORD TABLE */
+.kw-row{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid var(--border);}
+.kw-row:last-child{border-bottom:none;}
+.kw-p{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-family:'Prompt',sans-serif;font-size:11px;font-weight:800;flex-shrink:0;}
+.p1{background:rgba(240,192,64,0.2);color:var(--gold2);border:1px solid rgba(240,192,64,0.3);}
+.px{background:rgba(192,57,43,0.25);color:#f87171;border:1px solid rgba(192,57,43,0.3);}
+.kw-t{flex:1;font-size:12px;color:rgba(255,255,255,0.88);}
+.kw-v{font-size:10px;color:rgba(255,255,255,0.3);width:55px;text-align:right;}
+.kw-d{font-size:10px;font-weight:700;width:36px;text-align:right;}
+.kd-u{color:#4ade80;} .kd-d{color:#f87171;} .kd-f{color:rgba(255,255,255,0.25);}
+
+/* VIS BARS */
+.vis-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.vi-n{font-size:11px;width:130px;}
+.vi-n.me{color:var(--gold2);font-weight:700;font-size:12px;}
+.vi-wrap{flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:20px;overflow:hidden;}
+.vi-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;}
+.vi-pct{font-size:10px;font-weight:800;color:white;}
+.vi-chg{font-size:10px;font-weight:700;width:42px;text-align:right;}
+
+/* RIGHT COL */
+.right{display:flex;flex-direction:column;gap:12px;}
+
+/* DONE/NEXT */
+.di{display:flex;gap:8px;align-items:flex-start;margin-bottom:9px;}
+.di-icon{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:9px;flex-shrink:0;margin-top:1px;}
+.di-done{background:rgba(30,158,94,0.2);border:1px solid rgba(30,158,94,0.4);color:#4ade80;}
+.di-next{background:rgba(0,87,168,0.5);border:1px solid rgba(74,158,212,0.3);
+  font-family:'Prompt',sans-serif;font-weight:800;color:var(--gold2);font-size:10px;}
+.di-text{font-size:12px;color:rgba(255,255,255,0.72);line-height:1.5;}
+.di-text strong{color:white;}
+.di-text .sub{font-size:10px;color:rgba(255,255,255,0.35);display:block;margin-top:1px;}
+
+/* DISAVOW STATUS */
+.dis-box{background:rgba(30,158,94,0.1);border:1px solid rgba(30,158,94,0.25);border-radius:10px;padding:13px;}
+.dis-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.dis-num{font-family:'Prompt',sans-serif;font-size:38px;font-weight:900;color:#4ade80;line-height:1;}
+.dis-lbl{font-size:13px;font-weight:700;color:white;}
+.dis-sub{font-size:10px;color:rgba(255,255,255,0.45);}
+.dis-bar{background:rgba(255,255,255,0.07);border-radius:5px;height:20px;overflow:hidden;}
+.dis-fill{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);border-radius:5px;
+  display:flex;align-items:center;padding-left:9px;}
+.dis-ftxt{font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;color:white;}
+
+/* STRATEGY */
+.strat{background:linear-gradient(135deg,rgba(201,168,76,0.14),rgba(0,87,168,0.2));
+  border:1px solid rgba(201,168,76,0.22);border-radius:10px;padding:13px 15px;}
+.strat-t{font-family:'Prompt',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.strat-txt{font-size:11.5px;color:rgba(255,255,255,0.8);line-height:1.75;font-style:italic;}
+
+/* BOTTOM STRIP */
+.bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 32px;margin-bottom:14px;}
+
+/* FOOTER */
+.ftr{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 32px 0;border-top:1px solid var(--border);margin:0 32px;}
+.fb{font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;color:var(--gold);}
+.ft{font-size:8.5px;color:rgba(255,255,255,0.25);margin-top:2px;}
+.fr{font-size:8.5px;color:rgba(255,255,255,0.25);text-align:right;}
+
+/* BACKLINK DOMAIN TABLE */
+.dom{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--border);}
+.dom:last-child{border-bottom:none;}
+.dom-r{width:22px;height:22px;border-radius:5px;background:rgba(0,87,168,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Prompt',sans-serif;font-size:10px;font-weight:800;color:var(--gold2);flex-shrink:0;}
+.dom-n{flex:1;font-size:11px;color:rgba(255,255,255,0.82);}
+.dom-c{font-size:9.5px;color:rgba(255,255,255,0.3);}
+.dom-bl{font-family:'Prompt',sans-serif;font-size:13px;font-weight:800;width:32px;text-align:right;}
+.dom-ts{font-size:10px;font-weight:700;width:32px;text-align:right;}
+.ts-g{color:#4ade80;} .ts-w{color:#fbbf24;} .ts-r{color:#f87171;}
+
+/* ANCH */
+.anch{display:flex;align-items:center;gap:7px;margin-bottom:7px;}
+.anch-l{width:75px;font-size:11px;color:rgba(255,255,255,0.6);}
+.anch-w{flex:1;background:rgba(255,255,255,0.06);border-radius:3px;height:14px;overflow:hidden;}
+.anch-b{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:5px;}
+.anch-p{font-size:9px;font-weight:700;color:white;}
+.anch-n{font-size:10px;color:rgba(255,255,255,0.38);width:28px;text-align:right;}
+
+@keyframes up{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.hb{animation:up .45s ease both;}
+.hb:nth-child(1){animation-delay:.05s;}.hb:nth-child(2){animation-delay:.12s;}.hb:nth-child(3){animation-delay:.19s;}
+.sc{animation:up .4s ease both;animation-delay:.22s;}
+.card{animation:up .4s ease both;animation-delay:.28s;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div>
+    <div class="hdr-tag">🏥 Bangkok Eye Hospital · โรงพยาบาลจักษุกรุงเทพ</div>
+    <div class="hdr-title">Executive SEO Dashboard <em>พฤษภาคม 2569</em></div>
+    <div class="hdr-sub">รายงานสุขภาพเว็บไซต์ · Search Performance · Backlink · Site Audit · เข้าใจภายใน 3 วินาที</div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-date">8 พฤษภาคม 2569 · ฝ่าย Digital Marketing · ✅ ข้อมูลจริงทั้งหมด</div>
+    <div class="src-row">
+      <span class="src s1">GSC ก.พ.–พ.ค.69</span>
+      <span class="src s2">SEMrush 8 พ.ค.</span>
+      <span class="src s3">Position Tracking</span>
+      <span class="src s4">Site Audit 500 หน้า</span>
+      <span class="src s5">PageSpeed Insights</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HERO — วินาทีที่ 1 ══ -->
+<div class="hero">
+  <div class="hb hb-1" data-icon="👁">
+    <div class="hb-eye">🥇 เราอยู่อันดับไหน?</div>
+    <div class="hb-num gold">58.92%</div>
+    <div class="hb-lbl">Visibility — อันดับ 1 ในอุตสาหกรรม</div>
+    <div class="hb-sub">คู่แข่งอันดับ 2 (inzhospital) อยู่ที่ 39.78%<br>เราสูงกว่า <strong style="color:var(--gold2);">19%</strong> — ผู้ป่วยเจอเราก่อน</div>
+    <div class="hb-src">📍 SEMrush Position Tracking · 8 พ.ค. 2569</div>
+  </div>
+  <div class="hb hb-2" data-icon="🖱">
+    <div class="hb-eye">📊 คนเข้าเว็บเดือนนี้เท่าไร?</div>
+    <div class="hb-num green">96,650</div>
+    <div class="hb-lbl">Clicks รวม 3 เดือน (ก.พ.–เม.ย.)</div>
+    <div class="hb-sub">ปรากฏบน Google <strong style="color:#4ade80;">8.36 ล้านครั้ง</strong><br>Billboard ดิจิทัล — ทำงาน 24 ชม. ฟรี</div>
+    <div class="hb-src">📊 Google Search Console Export</div>
+  </div>
+  <div class="hb hb-3" data-icon="🔧">
+    <div class="hb-eye">⚠️ เว็บมีปัญหาอะไรบ้าง?</div>
+    <div class="hb-num red">75%</div>
+    <div class="hb-lbl">Site Health — ต่ำกว่า Benchmark 17%</div>
+    <div class="hb-sub">Errors 782 · Warnings 1,181 · Core Web Vitals <strong style="color:#f87171;">0%</strong><br>Top-10% เว็บ = 92% — เราต้องปรับปรุง</div>
+    <div class="hb-src">🛠️ SEMrush Site Audit · 7 พ.ค. 2569</div>
+  </div>
+</div>
+
+<!-- ══ SCORECARD STRIP — วินาทีที่ 2 ══ -->
+<div class="score-strip">
+  <!-- GSC -->
+  <div class="sc">
+    <span class="sc-src ss1">GSC</span>
+    <div class="sc-top">Clicks สัปดาห์นี้</div>
+    <div class="sc-val val-r">6,855</div>
+    <div class="sc-chg chg-d">▼ 5.6% vs สัปดาห์ก่อน</div>
+  </div>
+  <div class="sc">
+    <span class="sc-src ss1">GSC</span>
+    <div class="sc-top">Impressions สัปดาห์นี้</div>
+    <div class="sc-val val-g" style="font-size:20px;">584K</div>
+    <div class="sc-chg chg-u">▲ 0.9% vs สัปดาห์ก่อน</div>
+  </div>
+  <div class="sc">
+    <span class="sc-src ss1">GSC</span>
+    <div class="sc-top">Avg. CTR</div>
+    <div class="sc-val val-w">1.17%</div>
+    <div class="sc-chg chg-d">▼ จาก 1.26%</div>
+  </div>
+  <!-- SEMrush -->
+  <div class="sc">
+    <span class="sc-src ss2">SEM</span>
+    <div class="sc-top">Authority Score</div>
+    <div class="sc-val val-gl">35</div>
+    <div class="sc-chg chg-f">Good · 63.6K backlinks</div>
+  </div>
+  <div class="sc">
+    <span class="sc-src ss2">SEM</span>
+    <div class="sc-top">Organic Traffic</div>
+    <div class="sc-val val-g" style="font-size:20px;">39.5K</div>
+    <div class="sc-chg chg-u">▲ +3.7% MoM</div>
+  </div>
+  <!-- Site Audit -->
+  <div class="sc">
+    <span class="sc-src ss4">SA</span>
+    <div class="sc-top">Crawlability</div>
+    <div class="sc-val val-w">81%</div>
+    <div class="sc-chg chg-d">▼ −11 จากครั้งก่อน</div>
+  </div>
+  <div class="sc">
+    <span class="sc-src ss4">SA</span>
+    <div class="sc-top">Core Web Vitals</div>
+    <div class="sc-val val-r">0%</div>
+    <div class="sc-chg chg-d">❌ Fail ทั้งหมด</div>
+  </div>
+  <div class="sc">
+    <span class="sc-src ss4">SA</span>
+    <div class="sc-top">AI Search Health</div>
+    <div class="sc-val val-w">76%</div>
+    <div class="sc-chg chg-f">114 หน้าถูก Block</div>
+  </div>
+</div>
+
+<!-- ══ MAIN 3-COL — วินาทีที่ 3 ══ -->
+<div class="main">
+
+  <!-- LEFT -->
+  <div class="left">
+
+    <!-- Health Gauges -->
+    <div class="card">
+      <div class="ct">📊 สุขภาพเว็บไซต์ <span class="src ss4">Site Audit 7 พ.ค.</span></div>
+      <div class="gauge-grid">
+        <div class="gauge">
+          <div class="g-label">Site Health</div>
+          <div class="g-bar-wrap"><div class="g-bar" style="width:75%;background:linear-gradient(90deg,#d97706,#fbbf24);"><span class="g-pct">75%</span></div></div>
+          <div class="g-val val-w">75%</div>
+          <div class="g-bench">Top-10% = 92%</div>
+        </div>
+        <div class="gauge">
+          <div class="g-label">AI Search Health</div>
+          <div class="g-bar-wrap"><div class="g-bar" style="width:76%;background:linear-gradient(90deg,#d97706,#fbbf24);"><span class="g-pct">76%</span></div></div>
+          <div class="g-val val-w">76%</div>
+          <div class="g-bench">114 หน้าถูก Block</div>
+        </div>
+        <div class="gauge">
+          <div class="g-label">HTTPS</div>
+          <div class="g-bar-wrap"><div class="g-bar" style="width:98%;background:linear-gradient(90deg,#16a34a,#4ade80);"><span class="g-pct">98%</span></div></div>
+          <div class="g-val val-g">98%</div>
+          <div class="g-bench">✅ ดีมาก</div>
+        </div>
+        <div class="gauge">
+          <div class="g-label">Internal Linking</div>
+          <div class="g-bar-wrap"><div class="g-bar" style="width:100%;background:linear-gradient(90deg,#16a34a,#4ade80);"><span class="g-pct">100%</span></div></div>
+          <div class="g-val val-g">100%</div>
+          <div class="g-bench">✅ สมบูรณ์</div>
+        </div>
+        <div class="gauge">
+          <div class="g-label">International SEO</div>
+          <div class="g-bar-wrap"><div class="g-bar" style="width:84%;background:linear-gradient(90deg,#d97706,#fbbf24);"><span class="g-pct">84%</span></div></div>
+          <div class="g-val val-w">84%</div>
+          <div class="g-bench">▼ −3 Hreflang</div>
+        </div>
+        <div class="gauge">
+          <div class="g-label">Site Performance</div>
+          <div class="g-bar-wrap"><div class="g-bar" style="width:90%;background:linear-gradient(90deg,#0891b2,#38bdf8);"><span class="g-pct">90%</span></div></div>
+          <div class="g-val val-b">90%</div>
+          <div class="g-bench">▼ −2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly WoW -->
+    <div class="card">
+      <div class="ct">📅 สัปดาห์นี้ vs ก่อน <span class="src ss1">GSC จริง</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;font-size:9.5px;color:rgba(255,255,255,0.3);text-align:right;">
+        <div style="text-align:left;padding-left:2px;">Metric</div>
+        <div style="display:grid;grid-template-columns:1fr 12px 1fr 50px;gap:4px;"><span>ก่อน</span><span></span><span>นี้</span><span>เปลี่ยน</span></div>
+      </div>
+      <div class="wow-row">
+        <div class="wow-lbl">🖱️ Clicks</div>
+        <div class="wow-last">7,260</div><div class="wow-arr">→</div>
+        <div class="wow-now">6,855</div>
+        <div class="wow-chg chg-d">▼5.6%</div>
+      </div>
+      <div class="wow-row">
+        <div class="wow-lbl">👁️ Impressions</div>
+        <div class="wow-last">578K</div><div class="wow-arr">→</div>
+        <div class="wow-now">584K</div>
+        <div class="wow-chg chg-u">▲0.9%</div>
+      </div>
+      <div class="wow-row">
+        <div class="wow-lbl">🎯 CTR</div>
+        <div class="wow-last">1.26%</div><div class="wow-arr">→</div>
+        <div class="wow-now">1.17%</div>
+        <div class="wow-chg chg-d">▼0.09</div>
+      </div>
+      <div class="wow-row">
+        <div class="wow-lbl">📍 Avg. Position</div>
+        <div class="wow-last">6.47</div><div class="wow-arr">→</div>
+        <div class="wow-now">6.53</div>
+        <div class="wow-chg chg-f">▼0.06</div>
+      </div>
+      <div style="margin-top:9px;padding:8px 10px;background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.2);border-radius:8px;font-size:11px;color:rgba(255,255,255,0.65);line-height:1.55;">
+        ⚠️ <strong style="color:#fbbf24;">Impressions ขึ้น แต่ Clicks ลง</strong> — เว็บปรากฏมากขึ้นแต่คนคลิกน้อยลง · ต้องปรับ Title/Meta ให้ดึงดูดกว่านี้
+      </div>
+    </div>
+  </div>
+
+  <!-- MID -->
+  <div class="mid">
+
+    <!-- Site Audit Issues -->
+    <div class="card">
+      <div class="ct">🛠️ ปัญหาที่ต้องแก้ — Site Audit 500 หน้า <span class="src ss4">7 พ.ค. 2569</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <div class="iss-row"><div class="iss-dot dot-r"></div><div class="iss-lbl">Hreflang conflicts</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:100%;background:#c0392b;"></div></div><div class="iss-num" style="color:#f87171;">417</div></div>
+          <div class="iss-row"><div class="iss-dot dot-r"></div><div class="iss-lbl">Slow page load</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:41%;background:#c0392b;"></div></div><div class="iss-num" style="color:#f87171;">171</div></div>
+          <div class="iss-row"><div class="iss-dot dot-o"></div><div class="iss-lbl">Missing H1 tag</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:83%;background:#d97706;"></div></div><div class="iss-num" style="color:#fbbf24;">345</div></div>
+          <div class="iss-row"><div class="iss-dot dot-o"></div><div class="iss-lbl">Low text/word count</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:78%;background:#d97706;"></div></div><div class="iss-num" style="color:#fbbf24;">323</div></div>
+          <div class="iss-row"><div class="iss-dot dot-o"></div><div class="iss-lbl">Missing meta desc.</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:39%;background:#d97706;"></div></div><div class="iss-num" style="color:#fbbf24;">162</div></div>
+        </div>
+        <div>
+          <div class="iss-row"><div class="iss-dot dot-o"></div><div class="iss-lbl">Duplicate title tag</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:29%;background:#d97706;"></div></div><div class="iss-num" style="color:#fbbf24;">120</div></div>
+          <div class="iss-row"><div class="iss-dot dot-b"></div><div class="iss-lbl">Blocked from crawl</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:27%;background:#93c5fd;"></div></div><div class="iss-num" style="color:#93c5fd;">114</div></div>
+          <div class="iss-row"><div class="iss-dot dot-b"></div><div class="iss-lbl">Title too short</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:20%;background:#93c5fd;"></div></div><div class="iss-num" style="color:#93c5fd;">83</div></div>
+          <div class="iss-row"><div class="iss-dot dot-b"></div><div class="iss-lbl">Content not optimized</div><div class="iss-bar-wrap"><div class="iss-bar" style="width:3%;background:#93c5fd;"></div></div><div class="iss-num" style="color:#93c5fd;">12</div></div>
+          <div style="margin-top:8px;padding:7px;background:rgba(255,255,255,0.04);border-radius:7px;">
+            <div style="font-size:9.5px;color:rgba(255,255,255,0.4);">Errors รวม</div>
+            <div style="font-family:'Prompt',sans-serif;font-size:22px;font-weight:800;color:#f87171;">782 <span style="font-size:12px;color:rgba(255,255,255,0.4);">+162 จากครั้งก่อน</span></div>
+            <div style="font-size:9.5px;color:rgba(255,255,255,0.4);">Warnings รวม</div>
+            <div style="font-family:'Prompt',sans-serif;font-size:22px;font-weight:800;color:#fbbf24;">1,181 <span style="font-size:12px;color:rgba(255,255,255,0.4);">+853</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Search Blocked + Keywords -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <!-- AI Blocked -->
+      <div class="card">
+        <div class="ct">🤖 AI Search — 114 หน้าถูก Block <span class="src ss4">SA</span></div>
+        <div style="padding:10px;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.25);border-radius:9px;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:#f87171;margin-bottom:5px;">⚠️ AI ค้นหาไม่เจอ 114 หน้า</div>
+          <div class="ai-grid">
+            <div class="ai-c"><div class="ai-icon">🤖</div><div class="ai-val">114</div><div class="ai-lbl">ChatGPT</div></div>
+            <div class="ai-c"><div class="ai-icon">🔍</div><div class="ai-val">114</div><div class="ai-lbl">OAI Bot</div></div>
+            <div class="ai-c"><div class="ai-icon">🌐</div><div class="ai-val">114</div><div class="ai-lbl">Google</div></div>
+            <div class="ai-c"><div class="ai-icon">✨</div><div class="ai-val">114</div><div class="ai-lbl">G-Extended</div></div>
+          </div>
+        </div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:6px;">AI Visibility (SEMrush)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+          <div style="background:rgba(255,255,255,0.04);border-radius:7px;padding:8px;text-align:center;">
+            <div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:#ce93d8;">14</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.35);">AI Visibility</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);border-radius:7px;padding:8px;text-align:center;">
+            <div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:#ce93d8;">12</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.35);">Mentions</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);border-radius:7px;padding:8px;text-align:center;">
+            <div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:#ce93d8;">174</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.35);">Cited Pages</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Keywords -->
+      <div class="card">
+        <div class="ct">🔑 Keywords อันดับ 1 <span class="src ss3">PT 8 พ.ค.</span></div>
+        <div class="kw-row"><div class="kw-p p1">1</div><div class="kw-t">ตากระตุก</div><div class="kw-v">27,100/เดือน</div><div class="kw-d kd-f">—</div></div>
+        <div class="kw-row"><div class="kw-p p1">1</div><div class="kw-t">ต้อกระจก</div><div class="kw-v">9,900/เดือน</div><div class="kw-d kd-f">—</div></div>
+        <div class="kw-row"><div class="kw-p p1">1</div><div class="kw-t">ต้อกระจกมีกี่ระยะ</div><div class="kw-v">—</div><div class="kw-d kd-u">+12</div></div>
+        <div class="kw-row"><div class="kw-p p1">1</div><div class="kw-t">ผ่าต้อกระจก พักฟื้นกี่วัน</div><div class="kw-v">140/เดือน</div><div class="kw-d kd-u">+21</div></div>
+        <div class="kw-row"><div class="kw-p p1">1</div><div class="kw-t">โรงพยาบาลรักษาตา</div><div class="kw-v">—</div><div class="kw-d kd-u">+5</div></div>
+        <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+        <div style="font-size:9.5px;color:rgba(255,255,255,0.35);margin-bottom:5px;">⚠️ ตกอันดับ — ต้องแก้</div>
+        <div class="kw-row"><div class="kw-p px">20</div><div class="kw-t">ตรวจจอประสาทตา</div><div class="kw-v">210/เดือน</div><div class="kw-d kd-d">−19</div></div>
+        <div class="kw-row"><div class="kw-p px">23</div><div class="kw-t">ศูนย์เลสิก</div><div class="kw-v">—</div><div class="kw-d kd-d">−8</div></div>
+      </div>
+    </div>
+
+    <!-- Visibility vs Competitor chart -->
+    <div class="card">
+      <div class="ct">📍 Visibility vs คู่แข่ง <span class="src ss3">Position Tracking · 8 พ.ค.</span></div>
+      <div class="vis-row"><div class="vi-n me">bangkokeyehospital</div><div class="vi-wrap"><div class="vi-bar" style="width:100%;background:linear-gradient(90deg,#0057A8,#4A9ED4);"><span class="vi-pct">58.92%</span></div></div><div class="vi-chg" style="color:#4ade80;">+47.8%</div></div>
+      <div class="vis-row"><div class="vi-n">inzhospital.com</div><div class="vi-wrap"><div class="vi-bar" style="width:67.5%;background:rgba(74,158,212,0.5);"><span class="vi-pct">39.78%</span></div></div><div class="vi-chg" style="color:#fbbf24;">36.34%</div></div>
+      <div class="vis-row"><div class="vi-n">samitivejchinatown</div><div class="vi-wrap"><div class="vi-bar" style="width:62.3%;background:rgba(74,158,212,0.35);"><span class="vi-pct">36.75%</span></div></div><div class="vi-chg" style="color:#fbbf24;">29.60%</div></div>
+      <div class="vis-row"><div class="vi-n">rutnin.com</div><div class="vi-wrap"><div class="vi-bar" style="width:44.1%;background:rgba(74,158,212,0.22);"><span class="vi-pct">26.00%</span></div></div><div class="vi-chg" style="color:#fbbf24;">24.40%</div></div>
+      <div class="vis-row" style="margin-bottom:0;"><div class="vi-n">trsclasik.com</div><div class="vi-wrap"><div class="vi-bar" style="width:41.9%;background:rgba(74,158,212,0.14);"><span class="vi-pct">24.70%</span></div></div><div class="vi-chg" style="color:#fbbf24;">24.67%</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <!-- Disavow Status -->
+    <div class="card">
+      <div class="ct">🔗 Backlink & Disavow <span class="src ss2">SEMrush</span></div>
+      <div class="dis-box">
+        <div class="dis-top">
+          <div>
+            <div class="dis-num">1,232</div>
+            <div class="dis-lbl">Links Disavowed ✅</div>
+            <div class="dis-sub">Upload: 8 พ.ค. 2569 · GSC</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-family:'Prompt',sans-serif;font-size:28px;font-weight:800;color:var(--gold2);">LOW</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.45);">Toxicity Score</div>
+          </div>
+        </div>
+        <div class="dis-bar">
+          <div class="dis-fill" style="width:100%;"><span class="dis-ftxt">580 domains · ครบถ้วน</span></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;">
+        <div style="background:rgba(255,255,255,0.04);border-radius:7px;padding:9px;text-align:center;">
+          <div style="font-family:'Prompt',sans-serif;font-size:22px;font-weight:800;color:white;">86</div>
+          <div style="font-size:9.5px;color:rgba(255,255,255,0.4);">Referring Domains</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:7px;padding:9px;text-align:center;">
+          <div style="font-family:'Prompt',sans-serif;font-size:22px;font-weight:800;color:var(--sky);">63.6K</div>
+          <div style="font-size:9.5px;color:rgba(255,255,255,0.4);">Total Backlinks</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done This Month -->
+    <div class="card">
+      <div class="ct">✅ ทำเสร็จแล้วเดือนนี้</div>
+      <div class="di"><div class="di-icon di-done">✓</div><div class="di-text">ปลดบล็อก <strong>1,000 URLs</strong> จาก robots.txt</div></div>
+      <div class="di"><div class="di-icon di-done">✓</div><div class="di-text">Duplicate pages ลด <strong>88→25</strong> (−72%)</div></div>
+      <div class="di"><div class="di-icon di-done">✓</div><div class="di-text">Upload Disavow <strong>580 domains</strong> ไป Google</div></div>
+      <div class="di"><div class="di-icon di-done">✓</div><div class="di-text">Audit ครบ <strong>500 หน้า</strong> ระบุ 19 ปัญหา</div></div>
+      <div class="di"><div class="di-icon di-done">✓</div><div class="di-text">Request Indexing <strong>10+ Tag pages</strong> ใน GSC</div></div>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="card">
+      <div class="ct">🚀 แผน มิ.ย. 2569</div>
+      <div class="di"><div class="di-icon di-next">1</div><div class="di-text"><strong>เปิด Server Cache + CDN</strong><span class="sub">ลด TTFB 3.7s → &lt;0.8s · CWV 0% → Pass</span></div></div>
+      <div class="di"><div class="di-icon di-next">2</div><div class="di-text"><strong>แก้ AI Blocked 114 หน้า</strong><span class="sub">AI ค้นหาพบเราได้มากขึ้น · เพิ่ม AI Visibility</span></div></div>
+      <div class="di"><div class="di-icon di-next">3</div><div class="di-text"><strong>แก้ Hreflang 417 หน้า</strong><span class="sub">TH/EN/KH/MM Index ได้ครบ</span></div></div>
+      <div class="di"><div class="di-icon di-next">4</div><div class="di-text"><strong>เพิ่ม H1 + Meta 345+162 หน้า</strong><span class="sub">CTR ขึ้นจาก 1.17% → เป้าหมาย 1.5%+</span></div></div>
+    </div>
+
+    <!-- Strategy -->
+    <div class="strat">
+      <div class="strat-t">💡 ข้อเสนอเชิงกลยุทธ์</div>
+      <div class="strat-txt">"Visibility อันดับ 1 แล้ว — ปัญหาหลักที่เหลือคือ ความเร็วเว็บ (TTFB 3.7s) และ AI Search ที่บล็อก 114 หน้า การแก้ทั้ง 2 จุดนี้จะเพิ่มโอกาสนัดหมายจากผู้ป่วยได้ทั้ง Google Search และ AI Search ในอนาคต"</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="ftr">
+  <div>
+    <div class="fb">Bangkok Eye Hospital · Executive SEO Dashboard · 8 พฤษภาคม 2569</div>
+    <div class="ft">✅ ข้อมูลจริงทั้งหมด — GSC Export · SEMrush Backlink Audit + Domain Overview · Position Tracking · Site Audit 500 pages · PageSpeed Insights · ไม่มีการประมาณการ</div>
+  </div>
+  <div class="fr">
+    <div>จัดทำโดย: ฝ่าย Digital Marketing</div>
+    <div>รายงานถัดไป: มิถุนายน 2569</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
